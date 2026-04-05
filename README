@@ -1,0 +1,49 @@
+This project uses local data derived from the YAGO2geo UK download. The main source file is `yago2geo_uk/os/OS_extended.ttl`, which is not tracked in this repository.
+
+Install:
+
+```bash
+pip install -r requirements.txt
+```
+
+Scripts:
+
+- `ttl_extract.py`
+  Input: `OS_extended.ttl`
+  Output: `output.txt`, `p3.shp`, `p3.geojson`
+
+- `point_check.py`
+  Input: `points.xlsx`, `p3.shp`
+  Output: `validated_points.xlsx`
+
+- `geojson_round.py`
+  Input: `p3.geojson`
+  Output: `adjusted_p3.geojson`
+
+- `lodon/classify.py`
+  Input: `lodon/input files/polygons.geojson`
+  Output: shapefiles in `lodon/output files/`
+
+- `lodon/match_points.py`
+  Input: `lodon/output files/LondonBorough.shp`, `lodon/input files/points.geojson`
+  Output: `lodon/output files/london_points.shp`
+
+- `False points and polygons/match_polygons.py`
+  Input: `False points and polygons/input files/polygons.geojson`, `False points and polygons/input files/False point.geojson`
+  Output: `False points and polygons/output files/False points and polygons/matching_polygons.shp`
+
+- `False points and polygons/false_polygons.py`
+  Input: `False points and polygons/input files/False points.xlsx`, `False points and polygons/output files/False points and polygons/matching_polygons.shp`
+  Output: `False points and polygons/output files/False points and polygons/False_polygons.shp`
+
+Run order:
+
+```bash
+python3 ttl_extract.py
+python3 point_check.py
+python3 geojson_round.py
+python3 lodon/classify.py
+python3 lodon/match_points.py
+python3 'False points and polygons/match_polygons.py'
+python3 'False points and polygons/false_polygons.py'
+```
